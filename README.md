@@ -1,83 +1,74 @@
 # TrainSense
 
-TrainSense adalah prototype portofolio untuk pengelolaan catatan arus penumpang dan analitik stasiun. Angka dan indikator di aplikasi merupakan data demo/simulasi, bukan data operasional layanan kereta di Jakarta.
+**English** | [Bahasa Indonesia](README.id.md)
 
-## Teknologi
+TrainSense — Passenger Flow Analytics & Station Monitoring System | A web prototype for managing passenger records, analyzing station flows, exploring historical estimates, and preparing reports using simulated data.
 
-- PHP Native dan PDO
-- MySQL/MariaDB melalui XAMPP
-- HTML, CSS, JavaScript
-- Chart.js melalui CDN pada halaman grafik
+# TrainSense — Passenger Flow Analytics
 
-## Instalasi lokal (XAMPP)
+TrainSense brings station records and passenger flow insights into one web application. It was developed as an independent portfolio project for web development and data analytics.
 
-1. Salin/clone proyek ke folder web server, misalnya `C:\xampp\htdocs\MRTSense`.
-2. Jalankan Apache dan MySQL dari XAMPP Control Panel.
-3. Buka phpMyAdmin di `http://localhost:8080/phpmyadmin` (sesuaikan port bila berbeda).
-4. Buat/pastikan database `mrtsense_db` tersedia di phpMyAdmin.
-5. Salin `config/local.example.php` menjadi `config/local.php`. Atur host, nama database, user/password MySQL dan SMTP lokal di `config/local.php`. File ini dikecualikan dari Git. Untuk email reset, gunakan Gmail App Password khusus; email tidak akan berfungsi sampai konfigurasi SMTP valid.
-6. Pastikan tabel `users`, `password_resets`, dan `stations` tersedia sesuai skema autentikasi dan Station Management yang sudah digunakan.
-7. Pilih database `mrtsense_db`, buka **Import**, lalu jalankan `database/passenger_data_migration.sql` satu kali untuk membuat `passenger_records`.
-8. Opsional: jalankan `database/sample_passenger_records.sql` secara manual untuk menambahkan beberapa catatan DEMO pada stasiun pertama. File ini tidak dijalankan aplikasi secara otomatis dan akan gagal jika belum ada stasiun.
-9. Buka alamat folder proyek, misalnya `http://localhost:8080/MRTSense/`, daftar/login, lalu buka Dashboard.
+## Overview
 
-Jangan jalankan file sample berulang kali kecuali memang ingin data duplikat pada tanggal/jam yang berbeda; unique key mencegah pasangan stasiun/tanggal/waktu yang persis sama.
+TrainSense helps users organize station information and record passenger entries and exits by date and time. Interactive charts and filters help users explore activity across stations and periods. All figures are simulated and have no connection to the operational systems of rail services in Jakarta.
 
-## Halaman utama
+## Main Features
 
-- `dashboard/index.php` — Dashboard
-- `dashboard/stations.php` — pengelolaan stasiun
-- `dashboard/passenger-data.php` — CRUD catatan penumpang
-- `dashboard/analytics.php` — ringkasan dan grafik
-- `dashboard/crowd-monitoring.php` — rasio arus harian terhadap kapasitas sebagai referensi demo, bukan okupansi aktual
-- `dashboard/prediction.php` — estimasi rata-rata sederhana dari histori, bukan model operasional
-- `dashboard/reports.php` — laporan, ekspor Excel `.xls`, dan cetak/simpan PDF lewat dialog browser
+### Station Management
 
-## Skenario uji manual
+- Add, view, edit, and delete station records.
+- Search stations and filter by status.
+- Maintain station codes, locations, lines, and reference capacity.
 
-### Passenger Data — CRUD
+### Passenger Data
 
-- **Create valid:** tambah catatan untuk stasiun yang ada, tanggal/waktu valid, bilangan bulat nonnegatif; periksa baris, kartu ringkasan, grafik, dan waktu pembaruan.
-- **Create invalid:** kosongkan field wajib, masukkan angka negatif/desimal, catatan lebih dari 500 karakter; pastikan ditolak dengan pesan.
-- **Duplicate:** ulangi kombinasi stasiun, tanggal, dan waktu yang sama; pastikan aplikasi memberi pesan duplikasi.
-- **Read:** cocokkan nama/kode stasiun serta nilai masuk/keluar/net pada tabel.
-- **Update:** ubah jumlah atau catatan, simpan, lalu pastikan nilai dan `updated_at` berubah.
-- **Delete cancel:** buka modal hapus lalu batal; baris harus tetap ada.
-- **Delete confirm:** konfirmasi hapus; baris harus hilang dan statistik diperbarui.
+- Record passenger entries and exits by station, date, and time.
+- Edit and delete records through the dashboard.
+- Search, filter, and browse records with pagination.
+- View totals and net passenger flow.
 
-### Filter dan pagination
+### Analytics and Monitoring
 
-- Cari dengan nama stasiun, kode stasiun, dan teks catatan.
-- Filter satu stasiun dan rentang tanggal; uji start date saja, end date saja, serta keduanya.
-- Masukkan tanggal akhir sebelum tanggal mulai; pastikan pesan validasi tampil dan hasil tidak menyesatkan.
-- Pilih filter tanpa hasil; pastikan empty state menjelaskan tidak ada catatan yang cocok.
-- Dengan lebih dari 10 catatan, pindah halaman dan pastikan filter tetap terbawa.
-- Tekan Reset dan pastikan seluruh filter kembali kosong.
+- Explore daily passenger flow charts and station summaries.
+- Compare recorded daily flow with reference capacity in Crowd Monitoring.
+- View simple hourly estimates from historical records in Prediction.
 
-### Analytics dan indikator
+### Reports
 
-- Bandingkan total dan net flow dengan hasil penjumlahan catatan yang difilter.
-- Uji station/date filter dan keadaan tanpa hasil.
-- Pastikan Crowd Monitoring menjelaskan rasio arus/kapasitas sebagai referensi, bukan jumlah orang yang sedang berada di stasiun.
-- Uji Prediction dengan histori hari yang sama dan tanpa histori; hasil hanya muncul pada jam dengan sampel.
+- Filter reports by station and date range.
+- Download an Excel report.
+- Print reports or save them as PDF through the browser.
 
-### Reports dan ekspor
+### Account Management
 
-- Terapkan filter stasiun/tanggal dan cocokkan jumlah baris serta ringkasan laporan.
-- Unduh Excel; periksa judul, header hijau, tanggal, waktu, dan angka.
-- Klik **Simpan PDF**; dialog print harus terbuka. Pilih **Save as PDF** pada Destination dan periksa hasil cetak berwarna.
-- Uji filter tanpa hasil serta rentang tanggal terbalik.
+- Register, log in, and log out.
+- Request a password reset through email.
 
-## Pemeriksaan yang dilakukan saat perubahan
+## Technology
 
-Pemeriksaan sintaks dilakukan dengan `php -l` pada halaman yang diedit. Interaksi browser, pencetakan PDF, dan format ekspor sebaiknya diverifikasi di lingkungan XAMPP/Excel milik pengguna karena driver print, versi Excel, dan pengaturan browser dapat berbeda.
+PHP Native, MySQL/MariaDB, PDO, HTML5, CSS3, JavaScript, Chart.js, PHPMailer, and XAMPP.
 
+## Project Goals
 
-## Persiapan sebelum publikasi GitHub
+- Build a practical web application for managing passenger flow records.
+- Present station activity through charts and summaries.
+- Practice PHP, relational databases, and interactive reporting.
+- Document the limits of simulated data and historical estimates.
 
-- Pastikan config/local.php tidak masuk commit. .gitignore mengecualikan file ini; commit hanya config/local.example.php yang tidak berisi rahasia.
-- Jika kredensial SMTP pernah dimasukkan ke repositori atau dibagikan, cabut/revoke App Password lama di akun Google dan buat App Password baru sebelum publikasi. Jangan gunakan kembali kredensial yang terekspos.
-- Periksa git status --short dan isi staged files sebelum push. Jangan commit dump database, email pribadi, password, token, atau data pengguna.
-- Gunakan repository privat jika masih ada keraguan dan lakukan pemeriksaan secret scanning.
-- Sesuaikan config/app.php ase_url untuk domain/port deployment. Gunakan HTTPS untuk deployment publik dan akun database dengan hak akses minimum.
-- database/sample_passenger_records.sql tetap opsional dan hanya dijalankan manual; aplikasi tidak mengimpor data demo otomatis.
+## Project Status
+
+Independent web development and data analytics prototype. Crowd Monitoring shows a reference ratio and does not measure live station occupancy. Prediction uses simple historical averages.
+
+## Local Setup
+
+1. Copy the project into your XAMPP web folder and start Apache and MySQL.
+2. Run `composer install` in the project directory.
+3. Create the database using phpMyAdmin and prepare the application tables.
+4. Copy `config/local.example.php` to `config/local.php` and fill in local database and SMTP settings.
+5. Import `database/passenger_data_migration.sql` after creating the stations table.
+6. Optionally import `database/sample_passenger_records.sql` manually after adding a station.
+7. Open the project in your browser and register an account.
+
+## Developer
+
+Developed by Jelviska Azania Putri as a personal web development and academic portfolio project.
