@@ -71,4 +71,4 @@ Independent web development and data analytics prototype. Crowd Monitoring shows
 
 ## Developer
 
-Developed by Jelviska Azania Putri as a personal web development and academic portfolio project.
+Developed by Jelviska Azania Putri as a personal web development project.
