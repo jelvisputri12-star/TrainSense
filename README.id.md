@@ -71,4 +71,4 @@ Prototipe pengembangan web dan analitik data independen. Crowd Monitoring menamp
 
 ## Pengembang
 
-Dikembangkan oleh Jelviska Azania Putri sebagai proyek pengembangan web pribadi dan akademik.
+Dikembangkan oleh Jelviska Azania Putri sebagai proyek pengembangan web pribadi.
